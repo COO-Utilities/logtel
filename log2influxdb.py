@@ -30,7 +30,7 @@ def main(config_file):
 
     # set up logging
     logfile = cfg['logfile']
-    if logfile is None:
+    if not logfile:
         logfile = __name__.rsplit(".", 1)[-1]
     logger = logging.getLogger(logfile)
     if verbose:
@@ -44,7 +44,7 @@ def main(config_file):
     console_handler.setFormatter(console_formatter)
     logger.addHandler(console_handler)
     # log to file if requested
-    if cfg['logfile'] is not None:
+    if cfg['logfile']:
         formatter = logging.Formatter(
             "%(asctime)s - %(levelname)s - %(funcName)s() - %(message)s"
         )
