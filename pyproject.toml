@@ -19,7 +19,11 @@ dependencies = [
     "pyserial",
     "influxdb_client",
     "urllib3",
-    "libximc",
+    "libximc"
+]
+
+[project.optional-dependencies]
+test = [
     "pytest"
 ]
 
