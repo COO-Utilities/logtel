@@ -1,10 +1,11 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "logtel"
-version = "1.0.3"
+# Version is taken from the latest git tag (e.g. v1.0.0) by setuptools-scm.
+dynamic = ["version"]
 description = "Log Telemetry to InfluxDB"
 authors = [
     { name="Michael Langmayr", email="langmayr@caltech.edu" },
@@ -34,3 +35,6 @@ log2influxdb = "log2influxdb:main_cli"
 pythonpath = [
     "."
 ]
+
+[tool.setuptools_scm]
+# Empty section enables setuptools-scm; the version comes from git tags.
